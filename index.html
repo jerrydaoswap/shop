@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI工具小铺 · 数字产品直购</title>
+  <style>
+    :root {
+      --primary: #FF6B35;
+      --primary-dark: #e55a24;
+      --secondary: #1a1a2e;
+      --accent: #FFD700;
+      --bg: #f7f8fc;
+      --card-bg: #ffffff;
+      --text: #2d2d2d;
+      --text-light: #888;
+      --border: #eee;
+      --green: #27ae60;
+      --red: #e74c3c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,107,53,0.15) 0%, transparent 60%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    header .badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    header p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      position: relative;
+    }
+    .trust-bar {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.8);
+      position: relative;
+    }
+    .trust-item .icon { font-size: 16px; }
+
+    /* ===== NOTICE BAR ===== */
+    .notice-bar {
+      background: linear-gradient(90deg, #FF6B35, #ff9500);
+      color: #fff;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    /* ===== SECTION TITLE ===== */
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 28px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ===== PRODUCT CARD ===== */
+    .product-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+    }
+    .product-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .product-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      font-size: 28px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .product-info { flex: 1; }
+    .product-info h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .product-info .subtitle {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .tag-hot { background: #fff0eb; color: var(--primary); }
+    .tag-new { background: #e8f5e9; color: var(--green); }
+    .tag-popular { background: #fff8e1; color: #f57c00; }
+    .tag-stable { background: #e3f2fd; color: #1565c0; }
+
+    .product-desc {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+    .product-features {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+    .product-features li {
+      font-size: 13px;
+      color: #444;
+      padding: 3px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .product-features li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .price-block {}
+    .price-main {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--red);
+      line-height: 1;
+    }
+    .price-main span { font-size: 16px; }
+    .price-original {
+      font-size: 12px;
+      color: var(--text-light);
+      text-decoration: line-through;
+      margin-top: 2px;
+    }
+    .buy-btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border: none;
+      border-radius: 24px;
+      padding: 12px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(255,107,53,0.3);
+    }
+    .buy-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 18px rgba(255,107,53,0.45);
+    }
+    .buy-btn:active { transform: scale(0.98); }
+
+    /* ===== HOT BADGE ===== */
+    .hot-badge {
+      position: relative;
+    }
+    .hot-badge::after {
+      content: '🔥 热卖';
+      position: absolute;
+      top: -8px; right: -8px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    /* ===== PAYMENT MODAL ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      width: 100%; max-width: 400px;
+      text-align: center;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .modal .modal-price {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--red);
+      margin: 8px 0 20px;
+    }
+    .modal .modal-price span { font-size: 18px; }
+
+    .pay-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .pay-tab {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s;
+      background: #fff;
+    }
+    .pay-tab.active {
+      border-color: var(--primary);
+      background: #fff5f2;
+      color: var(--primary);
+    }
+    .pay-tab:hover { border-color: var(--primary); }
+
+    .qr-area {
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .qr-placeholder {
+      width: 160px; height: 160px;
+      background: #fff;
+      border: 2px dashed #ddd;
+      border-radius: 10px;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--text-light);
+      gap: 8px;
+    }
+    .qr-placeholder .qr-icon { font-size: 36px; }
+    .qr-hint {
+      font-size: 13px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    .delivery-info {
+      background: #e8f5e9;
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+    .delivery-info p {
+      font-size: 13px;
+      color: #2e7d32;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .delivery-info p:last-child { margin-bottom: 0; }
+
+    .modal-close {
+      width: 100%;
+      padding: 12px;
+      background: #f5f5f5;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .modal-close:hover { background: #eee; }
+
+    /* ===== HOW TO ===== */
+    .steps {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .step {
+      flex: 1;
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+    .step .step-num {
+      width: 28px; height: 28px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 8px;
+    }
+    .step .step-icon { font-size: 24px; margin-bottom: 6px; }
+    .step p { font-size: 12px; color: #555; }
+
+    /* ===== REVIEWS ===== */
+    .review-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .review-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg);
+    }
+    .review-name { font-size: 13px; font-weight: 600; }
+    .review-stars { color: var(--accent); font-size: 13px; margin-left: auto; }
+    .review-text { font-size: 13px; color: #555; }
+    .review-time { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--secondary);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 12px;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+
+    /* ===== FLOATING CONTACT ===== */
+    .float-contact {
+      position: fixed;
+      bottom: 24px; right: 16px;
+      z-index: 999;
+    }
+    .float-btn {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #07c160, #06a150);
+      color: #fff;
+      font-size: 24px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(7,193,96,0.4);
+      cursor: pointer;
+      transition: transform 0.2s;
+      border: none;
+    }
+    .float-btn:hover { transform: scale(1.1); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      header h1 { font-size: 22px; }
+      .steps { flex-direction: column; }
+      .product-footer { flex-direction: column; gap: 12px; align-items: flex-start; }
+      .buy-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="badge">✨ AI 数字产品直购</div>
+  <h1>🤖 AI工具小铺</h1>
+  <p>正版软件 · 即买即用 · 人工客服保障</p>
+  <div class="trust-bar">
+    <div class="trust-item"><span class="icon">⚡</span> 秒发货</div>
+    <div class="trust-item"><span class="icon">🔒</span> 安全支付</div>
+    <div class="trust-item"><span class="icon">💬</span> 售后保障</div>
+    <div class="trust-item"><span class="icon">👥</span> 500+ 用户</div>
+  </div>
+</header>
+
+<!-- NOTICE BAR -->
+<div class="notice-bar">
+  🎉 限时优惠：购买提示词库赠送1v1使用指导 &nbsp;|&nbsp; 📦 付款后自动发货，最快1分钟到账
+</div>
+
+<div class="container">
+
+  <!-- HOW TO BUY -->
+  <div class="section-title">📖 购买流程</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">🛒</div>
+      <div class="step-num">1</div>
+      <p>选择商品<br>点击立即购买</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">📱</div>
+      <div class="step-num">2</div>
+      <p>扫码付款<br>微信/支付宝</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">💬</div>
+      <div class="step-num">3</div>
+      <p>截图发客服<br>秒速发货</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">🎉</div>
+      <div class="step-num">4</div>
+      <p>收到账号/链接<br>立即使用</p>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="section-title">🔥 热卖商品</div>
+
+  <!-- Product 1: AI 提示词库 -->
+  <div class="product-card hot-badge">
+    <div class="product-header">
+      <div class="product-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">🤖</div>
+      <div class="product-info">
+        <h3>AI 提示词库大全</h3>
+        <div class="subtitle">ChatGPT · Claude · DeepSeek 通用</div>
+      </div>
+    </div>
+    <div class="product-tags">
+      <span class="tag tag-hot">🔥 本周热卖</span>
+      <span class="tag tag-new">✨ 2026新版</span>
+      <span class="tag tag-popular">永久更新</span>
+    </div>
+    <div class="product-desc">
+      500+ 精选提示词，覆盖写作、编程、设计、职场、生活5大场景。
+      买一次，永久使用，持续更新。一顿饭钱，AI效率直接翻倍。
+    </div>
+    <ul class="product-features">
+      <li>写作创作 120条（小红书爆款、公众号标题、短视频脚本）</li>
+      <li>编程开发 100条（Python、Bug修复、代码优化）</li>
+      <li>设计创意 80条（Midjourney绘画、Logo、海报文案）</li>
+      <li>职场办公 100条（PPT大纲、邮件模板、会议纪要）</li>
+      <li>生活实用 100条（旅行规划、菜谱、学习计划）</li>
+      <li>赠送：1v1使用指导 + 专属交流群</li>
+    </ul>
+    <div class="product-footer">
+      <div class="price-block">
+        <div class="price-main"><span>¥</span>49.9</div>
+        <div class="price-original">原价 ¥199</div>
+      </div>
+      <button class="buy-btn" onclick="openModal('AI 提示词库大全', '49.9')">立即购买 →</button>
+    </div>
+  </div>
+
+  <!-- Product 2: Facetune -->
+  <div class="product-card">
+    <div class="product-header">
+      <div class="product-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">✨</div>
+      <div class="product-info">
+        <h3>Facetune2 共享会员</h3>
+        <div class="subtitle">苹果 iOS 专业修图 · VIP 全解锁</div>
+      </div>
+    </div>
+    <div class="product-tags">
+      <span class="tag tag-hot">🔥 热销</span>
+      <span class="tag tag-stable">🍎 iOS专属</span>
+      <span class="tag tag-popular">网红推荐</span>
+    </div>
+    <div class="product-desc">
+      专业级人像修图神器，网红博主同款。AI智能美颜，瘦脸长腿一键搞定。
+      共享账号直接用，无需月费。
+    </div>
+    <ul class="product-features">
+      <li>AI 智能美颜，自然不假面</li>
+      <li>一键瘦身长腿，完美比例</li>
+      <li>专业滤镜，出片率100%</li>
+      <li>iPhone / iPad 全支持</li>
+      <li>VIP 全功能解锁，无广告</li>
+    </ul>
+    <div class="product-footer">
+      <div class="price-block">
+        <div class="price-main"><span>¥</span>3.68</div>
+        <div class="price-original">官方售价 ¥68/月</div>
+      </div>
+      <button class="buy-btn" onclick="openModal('Facetune2 共享会员', '3.68')">立即购买 →</button>
+    </div>
+  </div>
+
+  <!-- Product 3: Pretty Up -->
+  <div class="product-card">
+    <div class="product-header">
+      <div class="product-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">💄</div>
+      <div class="product-info">
+        <h3>Pretty Up 共享会员</h3>
+        <div class="subtitle">AI 美妆修图 · 一键美体 · iOS</div>
+      </div>
+    </div>
+    <div class="product-tags">
+      <span class="tag tag-new">✨ 新品</span>
+      <span class="tag tag-stable">🍎 iOS专属</span>
+      <span class="tag tag-popular">博主同款</span>
+    </div>
+    <div class="product-desc">
+      网红美妆修图App，AI智能美体瘦脸，五官精修，专业级滤镜。
+      小红书博主都在用，出片效果惊艳。
+    </div>
+    <ul class="product-features">
+      <li>AI 智能美体，比例完美</li>
+      <li>五官精修，妆容增强</li>
+      <li>高级质感滤镜，100% 出片</li>
+      <li>VIP 功能全解锁，无限使用</li>
+    </ul>
+    <div class="product-footer">
+      <div class="price-block">
+        <div class="price-main"><span>¥</span>9.9</div>
+        <div class="price-original">官方售价 ¥68/月</div>
+      </div>
+      <button class="buy-btn" onclick="openModal('Pretty Up 共享会员', '9.9')">立即购买 →</button>
+    </div>
+  </div>
+
+  <!-- Product 4: 美颜相机 -->
+  <div class="product-card">
+    <div class="product-header">
+      <div class="product-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">📸</div>
+      <div class="product-info">
+        <h3>美颜相机 VIP 会员</h3>
+        <div class="subtitle">网红滤镜 · 一键出片 · iOS/Android</div>
+      </div>
+    </div>
+    <div class="product-tags">
+      <span class="tag tag-hot">🔥 热销</span>
+      <span class="tag tag-popular">双平台</span>
+    </div>
+    <div class="product-desc">
+      专业人像美颜相机，50+ 高级滤镜，AI 智能美颜，背景虚化，
+      拍出专业相机效果。苹果安卓均支持。
+    </div>
+    <ul class="product-features">
+      <li>50+ 高级滤镜，质感满满</li>
+      <li>AI 智能美颜，自然不假面</li>
+      <li>一键瘦脸大眼</li>
+      <li>背景虚化，专业相机效果</li>
+      <li>无广告，VIP 全功能</li>
+    </ul>
+    <div class="product-footer">
+      <div class="price-block">
+        <div class="price-main"><span>¥</span>5.9</div>
+        <div class="price-original">官方售价 ¥30/月</div>
+      </div>
+      <button class="buy-btn" onclick="openModal('美颜相机 VIP 会员', '5.9')">立即购买 →</button>
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="section-title">⭐ 用户评价</div>
+
+  <div class="review-card">
+    <div class="review-header">
+      <div class="review-avatar">👩</div>
+      <div class="review-name">小红_书博主</div>
+      <div class="review-stars">★★★★★</div>
+    </div>
+    <div class="review-text">AI提示词库真的太值了！买了之后写小红书文案效率提升了10倍，以前想半天，现在5分钟出稿，强烈推荐！</div>
+    <div class="review-time">2026-04-01 · AI 提示词库</div>
+  </div>
+
+  <div class="review-card">
+    <div class="review-header">
+      <div class="review-avatar">🧑</div>
+      <div class="review-name">程序员小李</div>
+      <div class="review-stars">★★★★★</div>
+    </div>
+    <div class="review-text">提示词库里的编程模块帮我解决了好几个Bug，省了两个小时。卖家服务也很好，有问题立刻回复。</div>
+    <div class="review-time">2026-03-30 · AI 提示词库</div>
+  </div>
+
+  <div class="review-card">
+    <div class="review-header">
+      <div class="review-avatar">👧</div>
+      <div class="review-name">爱美的小仙女</div>
+      <div class="review-stars">★★★★★</div>
+    </div>
+    <div class="review-text">Facetune用了好几个月了，账号一直很稳定，修图效果真的很自然！¥3.68绝对值！</div>
+    <div class="review-time">2026-03-28 · Facetune2 会员</div>
+  </div>
+
+  <!-- GUARANTEE -->
+  <div class="section-title">🛡️ 购买保障</div>
+  <div class="product-card" style="background: linear-gradient(135deg, #f0fff4, #e8f5e9);">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+      <div style="text-align:center;">
+        <div style="font-size:28px; margin-bottom:6px;">⚡</div>
+        <div style="font-weight:700; font-size:14px;">秒速发货</div>
+        <div style="font-size:12px; color:#666;">付款后1分钟内发送</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:28px; margin-bottom:6px;">🔒</div>
+        <div style="font-weight:700; font-size:14px;">账号稳定</div>
+        <div style="font-size:12px; color:#666;">长期维护，有问题换号</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:28px; margin-bottom:6px;">💬</div>
+        <div style="font-weight:700; font-size:14px;">售后保障</div>
+        <div style="font-size:12px; color:#666;">包教包会，随时咨询</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:28px; margin-bottom:6px;">🔄</div>
+        <div style="font-weight:700; font-size:14px;">永久更新</div>
+        <div style="font-size:12px; color:#666;">提示词库持续新增</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<footer>
+  <p>🤖 AI工具小铺 · 专注数字产品</p>
+  <p style="margin-top:8px;">购买咨询请联系客服微信 <strong>yijingbq</strong> · 7×12小时在线</p>
+  <p style="margin-top:12px; font-size:11px;">本店所有产品均为合法数字商品，如有疑问请先咨询</p>
+</footer>
+
+<!-- FLOATING CONTACT BUTTON -->
+<div class="float-contact">
+  <button class="float-btn" onclick="alert('请添加客服微信咨询，微信号：yijingbq')" title="联系客服">
+    💬
+  </button>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <h3 id="modalProductName">商品名称</h3>
+    <div class="modal-price"><span>¥</span><span id="modalPrice">0</span></div>
+
+    <div class="pay-tabs">
+      <button class="pay-tab active" id="tabWechat" onclick="switchTab('wechat')">
+        💚 微信支付
+      </button>
+      <button class="pay-tab" id="tabAlipay" onclick="switchTab('alipay')">
+        💙 支付宝
+      </button>
+    </div>
+
+    <div class="qr-area">
+      <div class="qr-placeholder" id="qrWechat">
+        <div class="qr-icon">📱</div>
+        <div>微信收款码</div>
+        <div style="font-size:10px; color:#aaa;">请将此处替换为您的收款二维码</div>
+      </div>
+      <div class="qr-placeholder" id="qrAlipay" style="display:none;">
+        <div class="qr-icon">📱</div>
+        <div>支付宝收款码</div>
+        <div style="font-size:10px; color:#aaa;">请将此处替换为您的收款二维码</div>
+      </div>
+      <div class="qr-hint" id="qrHint">扫码付款 · 微信扫一扫</div>
+    </div>
+
+    <div class="delivery-info">
+      <p>📸 付款后截图发客服微信：<strong>yijingbq</strong></p>
+      <p>⚡ 1分钟内发送账号/链接</p>
+      <p>💬 有问题随时找我，包教包会</p>
+    </div>
+
+    <button class="modal-close" onclick="closeModal()">取消</button>
+  </div>
+</div>
+
+<script>
+  function openModal(name, price) {
+    document.getElementById('modalProductName').textContent = name;
+    document.getElementById('modalPrice').textContent = price;
+    document.getElementById('payModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('payModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function switchTab(type) {
+    const wechat = document.getElementById('tabWechat');
+    const alipay = document.getElementById('tabAlipay');
+    const qrWechat = document.getElementById('qrWechat');
+    const qrAlipay = document.getElementById('qrAlipay');
+    const hint = document.getElementById('qrHint');
+
+    if (type === 'wechat') {
+      wechat.classList.add('active');
+      alipay.classList.remove('active');
+      qrWechat.style.display = 'flex';
+      qrAlipay.style.display = 'none';
+      hint.textContent = '扫码付款 · 微信扫一扫';
+    } else {
+      alipay.classList.add('active');
+      wechat.classList.remove('active');
+      qrWechat.style.display = 'none';
+      qrAlipay.style.display = 'flex';
+      hint.textContent = '扫码付款 · 支付宝扫一扫';
+    }
+  }
+
+  // Close modal on overlay click
+  document.getElementById('payModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+
+</body>
+</html>
